@@ -1,0 +1,6 @@
+# Motor de IA local (opcional). Instale com:
+#   python -m pip install --only-binary=:all: -r requirements-local.txt
+# Usa a roda pre-compilada de CPU (sem compilador). Se o seu Python for muito novo e nao houver roda,
+# use Python 3.11/3.12 ou instale um compilador C++ e rode: python -m pip install llama-cpp-python
+--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+llama-cpp-python>=0.3

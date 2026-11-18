@@ -1,0 +1,28 @@
+# ambiente virtual e caches
+.venv/
+__pycache__/
+*.pyc
+
+# dados e segredos do usuario (config.json guarda chaves de API em texto simples!)
+config.json
+config.json.tmp
+comandos.json
+comandos.json.bak
+jarvis_erro.log
+
+# arquivos opcionais de personalizacao
+reator.webp
+reator.jpg
+fundo.png
+fundo_animado.gif
+
+# v5.0: modelos de IA locais (.gguf, varios GB) e builds
+models/
+*.gguf
+*.gguf.part
+build/
+dist/
+JARVIS.AppDir/
+*.AppImage
+*.spec.bak
+installer/Output/

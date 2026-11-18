@@ -1,0 +1,13 @@
+# Jarvis 5.0 - dependencias
+PySide6>=6.6
+numpy>=1.26
+psutil>=5.9
+SpeechRecognition>=3.10
+pyttsx3>=2.90
+sounddevice>=0.4.6
+openai>=1.0
+anthropic>=0.30
+# so no Windows (atalhos da Area de Trabalho e do Menu Iniciar)
+winshell>=0.6; sys_platform == "win32"
+# IA local (llama-cpp-python) NAO fica aqui de proposito: precisa de roda pre-compilada e muda por Python.
+# O instalador / a Central Stark instalam sozinhos. Detalhes em requirements-local.txt.
