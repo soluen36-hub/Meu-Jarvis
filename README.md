@@ -1,20 +1,7 @@
-# J.A.R.V.I.S. 5.0
+# J.A.R.V.I.S.
 
 Assistente virtual em Python + PySide6 com interface "Reator Arc": escuta por voz, abre programas,
 arquivos e links por comando, e escreve um "cérebro" de notas Markdown no seu Obsidian.
-
-## Instalação (um clique)
-
-| Sistema | Como instalar |
-|---|---|
-| Windows | Extraia o ZIP e dê dois cliques em **`instalador_windows.bat`** |
-| Linux / macOS | Extraia o ZIP e rode **`./instalador_linux_mac.sh`** (ou `bash instalador_linux_mac.sh`) |
-
-O instalador cria a pasta `.venv`, instala o `requirements.txt`, **pergunta se você quer baixar uma IA local leve**
-(Qwen2.5-3B, 1.5B ou Gemma; responda `N` para pular e baixar depois), cria atalhos (Área de Trabalho e menu
-de aplicativos, com o `logo.png`) e abre o Jarvis. Pode ser executado de novo a qualquer momento.
-Para recriar só os atalhos no Linux/Mac: `./instalador_linux_mac.sh --so-atalhos`.
-Sem perguntas: `instalador_windows.bat sem-ia` / `ia-1` / `ia-2` / `ia-3` e `./instalador_linux_mac.sh --sem-ia` / `--ia=1|2|3`.
 
 Requisito: Python 3.10 ou mais novo (recomendado 3.14.8). O instalador oferece instalar pelo winget no Windows.
 
