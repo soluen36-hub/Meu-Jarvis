@@ -65,3 +65,5 @@ Gerados em uso: `.venv/`, `config.json` (preferências e chaves de API em **text
 ## Licença
 
 MIT — veja [LICENSE](LICENSE).
+
+Copyright (c) 2026 soluen36-hub contributors
