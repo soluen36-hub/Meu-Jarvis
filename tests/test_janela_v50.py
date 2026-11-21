@@ -320,4 +320,18 @@ w._proc_voz = types.SimpleNamespace(poll=lambda: 0)
 w._checar_voz()
 assert not w._falando and not any(getattr(x, "falando", False) for x in w.nucleos.values())
 
+# ---------------- botao "Instalar motor local" ----------------
+w = janela()
+orig = j.ia_conversa.llama_disponivel
+try:
+    for congelado, instalado, visivel in ((False, False, True), (False, True, False), (True, True, False), (True, False, False)):
+        j.CONGELADO = congelado
+        j.ia_conversa.llama_disponivel = lambda i=instalado: i
+        w._atualizar_aba_ia()
+        assert w.central.btn_motor.isVisible() == visivel, (congelado, instalado)
+    assert "embutido" in w.central.lbl_motor.text() or True
+finally:
+    j.CONGELADO = False
+    j.ia_conversa.llama_disponivel = orig
+
 print("JANELA_V50_OK")

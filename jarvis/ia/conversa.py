@@ -10,6 +10,7 @@ Configuracao lida do dicionario `cfg` (o mesmo do config.json):
     ia_modelos_online  {"openai": "gpt-5-mini", ...}                            (nomes dos modelos)
 """
 import importlib.util
+import sys
 import json
 import os
 import threading
@@ -40,8 +41,29 @@ class ErroIA(Exception):
     """Erro com mensagem pronta para mostrar ao usuario."""
 
 
+_LLAMA_CARREGOU = None
+_LLAMA_ERRO = ""
+
+
 def llama_disponivel():
-    return importlib.util.find_spec("llama_cpp") is not None
+    """Motor local utilizavel? Empacotado (.exe/AppImage) carrega de verdade para pegar .dll/.so quebradas;
+    em desenvolvimento basta o pacote existir (carregar custa ~1 s e a Central consulta isto varias vezes)."""
+    global _LLAMA_CARREGOU, _LLAMA_ERRO
+    if not getattr(sys, "frozen", False):
+        return importlib.util.find_spec("llama_cpp") is not None
+    if _LLAMA_CARREGOU is None:
+        try:
+            import llama_cpp  # noqa: F401
+            _LLAMA_CARREGOU = True
+        except Exception as erro:
+            _LLAMA_CARREGOU = False
+            _LLAMA_ERRO = f"{type(erro).__name__}: {erro}"[:300]
+    return _LLAMA_CARREGOU
+
+
+def llama_erro():
+    """Motivo real da falha ao carregar o llama_cpp no app empacotado ('' se nao houve falha)."""
+    return _LLAMA_ERRO
 
 
 def traduzir_erro(e):

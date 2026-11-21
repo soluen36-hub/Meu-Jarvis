@@ -7,6 +7,11 @@
 #define AppVersao "5.0"
 #define AppDono "soluen36-hub"
 
+; Barreira: so compila se o build_exe.bat validou o motor local (cria dist\Jarvis\BUILD_LLAMA_OK.txt).
+#if !FileExists(SourcePath + "..\dist\Jarvis\BUILD_LLAMA_OK.txt")
+  #error "dist\Jarvis nao tem o motor local validado. Rode build_exe.bat de novo (ele precisa terminar sem erros) antes de compilar o Setup."
+#endif
+
 [Setup]
 AppId={{6F1B7B52-6A0E-4C5B-9C61-5A4D0C9A1A50}
 AppName={#AppNome}

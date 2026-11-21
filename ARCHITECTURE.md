@@ -177,8 +177,13 @@ principais (CPU, RAM, Tarefas, Notas) têm tamanho proporcional à carga; as "lu
 * `build_exe.bat` → `dist\Jarvis\Jarvis.exe` (PyInstaller onedir) → `installer\Jarvis.iss` no Inno Setup → `Setup.exe`.
 * `build_appimage.sh` → `JARVIS.AppDir` (`AppRun`, `jarvis.desktop`, ícone) → `Jarvis-5.0-<arch>.AppImage`.
 * Em app empacotado: a voz (`--falar`) e o início oculto (`--oculto`) chamam o próprio executável
-  (no AppImage, o autostart usa a variável `APPIMAGE`); o `pip` não existe, então o motor local deve ser
-  embutido no build (se o `llama_cpp` estiver instalado na `.venv` do build, os scripts o incluem sozinhos).
+  (no AppImage, o autostart usa a variável `APPIMAGE`). Não existe `pip` dentro do app, então **os dois scripts de build
+  instalam o `llama-cpp-python` por roda pré-compilada (obrigatório; se não houver roda, o build para com uma mensagem)**
+  e o PyInstaller o embute com `--hidden-import llama_cpp --collect-all llama_cpp`. Os scripts conferem se as bibliotecas
+  nativas (`llama*.dll`/`ggml*.dll` ou `libllama*.so`/`libggml*.so`) entraram no bundle e rodam
+  `Jarvis --verificar-ia` (sai com 0 se o `llama_cpp` carrega de dentro do pacote).
+* Empacotado, a Central Stark esconde "Instalar motor local" (`CONGELADO`); `llama_disponivel()` faz o import real para
+  denunciar `.dll`/`.so` quebradas.
 
 ## 10. Testes
 

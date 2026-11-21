@@ -127,6 +127,23 @@ def falar_agora(texto):
         pass
 
 
+# Modo "verificar IA": usado pelos scripts de build para confirmar que o motor local foi embutido.
+# Codigo de saida 0 = llama_cpp carregou do proprio pacote; 1 = nao carregou.
+if __name__ == "__main__" and "--verificar-ia" in sys.argv[1:]:
+    try:
+        import llama_cpp
+        _msg, _cod = f"llama_cpp {getattr(llama_cpp, '__version__', '?')} OK (carregado de {os.path.dirname(llama_cpp.__file__)})", 0
+    except Exception as _erro:
+        _msg, _cod = f"llama_cpp FALHOU: {type(_erro).__name__}: {_erro}", 1
+    try:                                    # app "windowed" nao tem console: o resultado tambem vai para um arquivo
+        with open(os.path.join(PASTA_DADOS, "verificar_ia.txt"), "w", encoding="utf-8") as _f:
+            _f.write(_msg + "\n")
+    except OSError:
+        pass
+    print(_msg)
+    sys.exit(_cod)
+
+
 # Modo "processo de voz": python jarvis_gui.py --falar "texto"
 if __name__ == "__main__" and len(sys.argv) >= 3 and sys.argv[1] == "--falar":
     falar_agora(sys.argv[2])
@@ -2348,9 +2365,17 @@ class JarvisWindow(QWidget):
         c.lbl_estado_ia.setStyleSheet("color: %s; font-size: 11px; padding: 2px 0;" % ("#00ffa3" if pronto else "#ffd166"))
         instalado = ia_conversa.llama_disponivel()
         busy = self._pip is not None and self._pip.isRunning()
-        c.lbl_motor.setText("Motor local (llama-cpp-python) instalado ✓" if instalado else
-                            "Motor local (llama-cpp-python) NAO instalado — necessario para rodar os .gguf.")
-        c.btn_motor.setVisible(not instalado)
+        if instalado:
+            c.lbl_motor.setText("Motor local (llama-cpp-python) embutido e pronto ✓" if CONGELADO else
+                                "Motor local (llama-cpp-python) instalado ✓")
+        elif CONGELADO:
+            motivo = ia_conversa.llama_erro()
+            c.lbl_motor.setText("O motor local nao carregou neste executavel" + (f" ({motivo})" if motivo else
+                                " (nao esta no pacote)") + ". Um app empacotado nao instala pacotes: gere o build de novo "
+                                "com o build_exe.bat/build_appimage.sh mais recentes ou use o modo Online.")
+        else:
+            c.lbl_motor.setText("Motor local (llama-cpp-python) NAO instalado — necessario para rodar os .gguf.")
+        c.btn_motor.setVisible(not instalado and not CONGELADO)    # empacotado: nao existe pip, o botao some
         c.btn_motor.setEnabled(not busy)
         ativo = self.config.get("ia_modelo_local")
         ativo = ativo if isinstance(ativo, str) else ""
