@@ -7,7 +7,7 @@ arquivos e links por comando, e escreve um "cérebro" de notas Markdown no seu O
 
 Requisito: Python 3.10 ou mais novo (recomendado 3.14.8). O instalador oferece instalar pelo winget no Windows.
 
-![Versão](https://img.shields.io/badge/vers%C3%A3o-0.19.9-blue)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-5.0-blue)
 ![Python](https://img.shields.io/badge/python-3.14-informational)
 ![Plataformas](https://img.shields.io/badge/plataformas-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
