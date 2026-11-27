@@ -1,9 +1,16 @@
+<img width="292" height="283" alt="Captura de Tela (384)" src="https://github.com/user-attachments/assets/606bce2d-92cb-4957-93ef-a8044a1e5543" />
+
 # J.A.R.V.I.S.
 
 Assistente virtual em Python + PySide6 com interface "Reator Arc": escuta por voz, abre programas,
 arquivos e links por comando, e escreve um "cérebro" de notas Markdown no seu Obsidian.
 
 Requisito: Python 3.10 ou mais novo (recomendado 3.14.8). O instalador oferece instalar pelo winget no Windows.
+
+![Versão](https://img.shields.io/badge/vers%C3%A3o-0.19.9-blue)
+![Python](https://img.shields.io/badge/python-3.14-informational)
+![Plataformas](https://img.shields.io/badge/plataformas-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
+![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
 ## Uso
 
