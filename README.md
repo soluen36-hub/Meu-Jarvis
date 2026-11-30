@@ -79,6 +79,14 @@ Este ecossistema foi idealizado, projetado e construído de forma independente p
 - **Automação de Sistema & Integrações:** Desenvolvimento das pontes com **Obsidian**, execução de comandos do sistema e arquitetura base para visão de tela, gestos via webcam e automação residencial *(em expansão para a v6.2)*.
 - **Documentação & Governança:** Estruturação técnica do `ARCHITECTURE.md` e organização dos pacotes de distribuição do projeto.
 
+## ☕ Apoie o Projeto
+Este projeto é gratuito e de código aberto (licença MIT). Se ele te ajudou ou você quiser apoiar o desenvolvimento das próximas atualizações, qualquer contribuição via **Pix** é muito bem-vinda:
+
+**Chave Pix (Aleatória - PicPay):**
+```
+b74f0a0e-e401-41e8-a38d-0d8cad690b1b
+```
+
 ## Licença
 
 MIT — veja [LICENSE](LICENSE).
