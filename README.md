@@ -73,10 +73,10 @@ Gerados em uso: `.venv/`, `config.json` (preferências e chaves de API em **text
 
 Este ecossistema foi idealizado, projetado e construído de forma independente por mim com o suporte estratégico do **Anthropic Claude (AI Co-Pilot)** (utilizando o modelo **Sonnet 5.5**, nível de esforço médio e modo de permissão manual, desenvolvido integralmente no plano gratuito), além do apoio do **Google Gemini** na concepção de funcionalidades e revisão de arquitetura. A inteligência artificial atuou ativamente como parceira de desenvolvimento em:
 
-- **Arquitetura de Software & Interface:** Estruturação modular em Python/PySide6 da **Central Stark**, painel HUD/Desktop Companion e sincronização das 4 interfaces interativas do núcleo (*Simples Reator*, *Nanopartículas*, *Coração* e *Universo*).
-- **Motor Visual & Matemática Vetorizada:** Implementação e otimização de renderização em tempo real com `numpy` (simulação de partículas 3D, galáxia espiral volumétrica com zoom interativo e física de campos).
-- **Inteligência Híbrida & Voz:** Implementação de execução local offline (`llama-cpp-python`), suporte a APIs externas, reconhecimento de voz multi-idioma, comandos inteligentes web/mídia e módulo de síntese/clonagem de voz.
-- **Automação de Sistema & Integrações:** Desenvolvimento das pontes com **Obsidian**, visão de tela sob demanda, controle por gestos via webcam e automação residencial.
+- **Arquitetura de Software & Interface:** Estruturação modular em Python/PySide6 da **Central Stark** e sincronização das 4 interfaces interativas do núcleo (*Simples Reator*, *Nanopartículas*, *Coração* e *Universo*).
+- **Motor Visual & Matemática Vetorizada:** Implementação e otimização de renderização em tempo real com `numpy` (simulação de partículas 3D, galáxia espiral e física de campos).
+- **Inteligência Híbrida & Voz:** Implementação de execução local offline (`llama-cpp-python`), suporte a APIs externas, reconhecimento de voz e síntese neural.
+- **Automação de Sistema & Integrações:** Desenvolvimento das pontes com **Obsidian**, execução de comandos do sistema e arquitetura base para visão de tela, gestos via webcam e automação residencial *(em expansão para a v6.2)*.
 - **Documentação & Governança:** Estruturação técnica do `ARCHITECTURE.md` e organização dos pacotes de distribuição do projeto.
 
 ## Licença
